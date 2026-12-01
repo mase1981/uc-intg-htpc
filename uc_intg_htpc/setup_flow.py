@@ -67,6 +67,19 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
                     },
                 },
                 {
+                    "id": "channel_enter",
+                    "label": {"en": "Press Enter after channel digits"},
+                    "field": {
+                        "dropdown": {
+                            "value": "enabled",
+                            "items": [
+                                {"id": "enabled", "label": {"en": "Enabled"}},
+                                {"id": "disabled", "label": {"en": "Disabled"}},
+                            ],
+                        }
+                    },
+                },
+                {
                     "id": "mac_address",
                     "label": {"en": "MAC Address (Optional - for Wake-on-LAN)"},
                     "field": {"text": {"value": ""}},
@@ -85,6 +98,7 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
         enable_hw = input_values.get("enable_hardware_monitoring", "enabled") == "enabled"
         temp_unit = input_values.get("temperature_unit", "celsius")
         mac = input_values.get("mac_address", "").strip()
+        channel_enter = input_values.get("channel_enter", "enabled") == "enabled"
 
         config = HTCPConfig(
             identifier=f"htpc_{host.replace('.', '_')}",
@@ -93,6 +107,7 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
             enable_hardware_monitoring=enable_hw,
             temperature_unit=temp_unit,
             mac_address=mac,
+            channel_enter=channel_enter,
         )
 
         client = HTCPClient(config)

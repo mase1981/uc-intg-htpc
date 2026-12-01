@@ -104,7 +104,7 @@ Access the web interface at: `http://localhost:8086/status`
 | Endpoint | Method | Purpose | Example |
 |----------|--------|---------|---------|
 | `/status` | GET | Service status page | Browser access |
-| `/health` | GET | Health check | Integration testing |
+| `/health` | GET | Health check; reports `agent_version`, `capabilities`, system `volume` (0-100) and `muted` (v3.1.0+) | Integration testing, volume number |
 | `/command` | POST | Execute command | Remote control |
 
 ### Command Execution
@@ -175,6 +175,7 @@ show_pairing_help    # Show Bluetooth help
 launch_exe:FULL_PATH     # Launch any executable
 launch_url:URL           # Open any URL
 set_volume:0-100         # Set system volume
+channel:NUMBER[:noenter]  # Type a channel number (up to 6 digits) as key presses, then Enter (v3.1.0+)
 mute_toggle             # Toggle system mute
 ```
 

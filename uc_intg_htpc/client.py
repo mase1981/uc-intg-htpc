@@ -61,6 +61,22 @@ class SystemData:
         self.last_updated: float = 0.0
 
 
+class AgentStatus:
+    """Volume and capability data reported by the HTPC Agent /health endpoint."""
+
+    def __init__(self, data: dict[str, Any] | None = None) -> None:
+        data = data if isinstance(data, dict) else {}
+        volume = data.get("volume")
+        valid = isinstance(volume, (int, float)) and not isinstance(volume, bool) and 0 <= volume <= 100
+        self.volume: int | None = round(volume) if valid else None
+        muted = data.get("muted")
+        self.muted: bool | None = muted if isinstance(muted, bool) else None
+        version = data.get("agent_version")
+        self.version: str | None = version if isinstance(version, str) else None
+        caps = data.get("capabilities")
+        self.capabilities: list[str] = [c for c in caps if isinstance(c, str)] if isinstance(caps, list) else []
+
+
 class HTCPClient:
     """Client for LibreHardwareMonitor data and HTPC Agent commands."""
 
@@ -69,10 +85,15 @@ class HTCPClient:
         self._session: aiohttp.ClientSession | None = None
         self._system_data = SystemData()
         self._logged_structure: bool = False
+        self._agent_status = AgentStatus()
 
     @property
     def system_data(self) -> SystemData:
         return self._system_data
+
+    @property
+    def agent_status(self) -> AgentStatus:
+        return self._agent_status
 
     def ensure_session(self) -> None:
         if not self._session:
@@ -108,6 +129,23 @@ class HTCPClient:
         finally:
             if close_after:
                 await session.close()
+
+    async def update_agent_status(self) -> bool:
+        if not self._session:
+            return False
+        url = f"http://{self._config.host}:{AGENT_PORT}/health"
+        timeout = aiohttp.ClientTimeout(total=3, connect=2)
+        try:
+            async with self._session.get(url, timeout=timeout) as resp:
+                if resp.status != 200:
+                    self._agent_status = AgentStatus()
+                    return False
+                self._agent_status = AgentStatus(await resp.json(content_type=None))
+                return True
+        except Exception as err:
+            _LOG.debug("Agent status unavailable: %s", err)
+            self._agent_status = AgentStatus()
+            return False
 
     async def test_lhm(self) -> dict[str, Any]:
         session = self._session
@@ -199,6 +237,20 @@ class HTCPClient:
         except Exception as err:
             _LOG.debug("Command '%s' failed: %s", command, err)
             return False
+
+    async def send_agent_command(self, command: str) -> tuple[bool, str]:
+        if not self._session:
+            return False, "no session"
+        url = f"http://{self._config.host}:{AGENT_PORT}/command"
+        try:
+            async with self._session.post(url, json={"command": command}) as resp:
+                body = await resp.json(content_type=None) if resp.status == 200 else {}
+                body = body if isinstance(body, dict) else {}
+                failed = resp.status != 200 or body.get("status") == "error"
+                return not failed, str(body.get("message", "")) or f"HTTP {resp.status}"
+        except Exception as err:
+            _LOG.debug("Command '%s' failed: %s", command, err)
+            return False, str(err)
 
     async def _send_fire_and_forget(self, url: str, command: str) -> bool:
         try:

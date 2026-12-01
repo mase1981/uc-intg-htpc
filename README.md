@@ -62,6 +62,11 @@ Individual sensors available for automations and dashboard display:
 - Network Download, Network Upload
 - Fan Speed
 
+### 🔢 **Number Entities** (Always Available - Remote firmware 2.14.0+)
+- **Volume** - System volume slider (0-100%) that follows changes made on the PC
+- **Channel** - Enter a channel number (0-9999); sent to the HTPC as digit key presses, followed by Enter (configurable)
+- Requires HTPC Agent v3.1.0 or newer (volume readback and channel entry)
+
 ### 🎮 **Remote Control** (Remote Entity - Always Available)
 
 #### **6-Page Layout**
@@ -175,6 +180,7 @@ For detailed agent setup and troubleshooting, see: [`agents/README_Agent.md`](ag
   - **Enabled (Requires LibreHardwareMonitor)** - Full system monitoring with real-time sensor data
   - **Disabled (Remote Control Only)** - Lightweight Windows control without monitoring
 - **Temperature Unit** - Celsius or Fahrenheit (only relevant if monitoring enabled)
+- **Press Enter after channel digits** - Whether the Channel number presses Enter after typing the digits
 - **MAC Address** - For Wake-on-LAN functionality (optional)
 - Click **Submit**
 
@@ -244,6 +250,11 @@ The media player entity provides system monitoring:
 - **Storage** - Usage (%)
 - **Network** - Download (Mbps), Upload (Mbps)
 - **Fans** - Average Speed (RPM)
+
+### Number Entities (Always Available)
+
+- **Volume** - Slider or +/- buttons; shows the real PC volume
+- **Channel** - Set a channel number, or step up/down from the last channel sent. The HTPC cannot report its current channel, so the Remote shows the last value sent
 
 ### Remote Control Entity (Always Available)
 

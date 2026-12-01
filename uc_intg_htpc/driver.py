@@ -12,6 +12,7 @@ from ucapi_framework import BaseIntegrationDriver
 from uc_intg_htpc.config import HTCPConfig
 from uc_intg_htpc.device import HTCPDevice
 from uc_intg_htpc.media_player import HTCPMediaPlayer
+from uc_intg_htpc.number import create_numbers
 from uc_intg_htpc.remote import HTCPRemote
 from uc_intg_htpc.sensor import create_sensors
 
@@ -27,6 +28,7 @@ class HTCPDriver(BaseIntegrationDriver[HTCPDevice, HTCPConfig]):
             entity_classes=[
                 lambda cfg, dev: [HTCPMediaPlayer(cfg, dev)] if cfg.enable_hardware_monitoring else [],
                 HTCPRemote,
+                create_numbers,
                 lambda cfg, dev: create_sensors(cfg, dev) if cfg.enable_hardware_monitoring else [],
             ],
             driver_id="uc-intg-htpc",

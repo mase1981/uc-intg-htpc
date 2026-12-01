@@ -13,7 +13,7 @@ from typing import Any
 
 from ucapi_framework import PollingDevice
 
-from uc_intg_htpc.client import HTCPClient, SystemData, is_reachable
+from uc_intg_htpc.client import AgentStatus, HTCPClient, SystemData, is_reachable
 from uc_intg_htpc.config import HTCPConfig
 from uc_intg_htpc.const import AGENT_PORT, POLL_INTERVAL, STATE_OFF, STATE_ON
 
@@ -34,6 +34,8 @@ class HTCPDevice(PollingDevice):
         self._system_data = SystemData()
         self._current_view: str = "System Overview"
         self._icon_cache: dict[str, str] = {}
+        self._agent_status = AgentStatus()
+        self._last_channel: int = 0
 
     @property
     def _probe_port(self) -> int:
@@ -66,6 +68,18 @@ class HTCPDevice(PollingDevice):
     @property
     def system_data(self) -> SystemData:
         return self._system_data
+
+    @property
+    def agent_status(self) -> AgentStatus:
+        return self._agent_status
+
+    @property
+    def volume(self) -> int | None:
+        return self._agent_status.volume
+
+    @property
+    def last_channel(self) -> int:
+        return self._last_channel
 
     @property
     def current_view(self) -> str:
@@ -121,8 +135,11 @@ class HTCPDevice(PollingDevice):
             if self._config.enable_hardware_monitoring and await self._client.update_system_data():
                 self._system_data = self._client.system_data
             self._state = STATE_ON
+            await self._client.update_agent_status()
+            self._agent_status = self._client.agent_status
         else:
             self._state = STATE_OFF
+            self._agent_status = AgentStatus()
         self.push_update()
 
     async def send_command(self, command: str) -> bool:
@@ -130,6 +147,28 @@ class HTCPDevice(PollingDevice):
             self._client = HTCPClient(self._config)
         self._client.ensure_session()
         return await self._client.send_command(command)
+
+    async def set_volume(self, level: int) -> bool:
+        if not await self.send_command(f"set_volume:{level}"):
+            return False
+        if self._client is not None:
+            await self._client.update_agent_status()
+            self._agent_status = self._client.agent_status
+        self.push_update()
+        return True
+
+    async def send_channel(self, channel: int) -> bool:
+        if self._client is None:
+            self._client = HTCPClient(self._config)
+        self._client.ensure_session()
+        command = f"channel:{channel}" if self._config.channel_enter else f"channel:{channel}:noenter"
+        ok, message = await self._client.send_agent_command(command)
+        if not ok:
+            if message.startswith("Unknown command"):
+                _LOG.warning("%s HTPC Agent does not support channel entry, update it to v3.1.0 or newer", self.log_id)
+            return False
+        self._last_channel = channel
+        return True
 
     async def power_on_wol(self) -> bool:
         client = self._client or HTCPClient(self._config)

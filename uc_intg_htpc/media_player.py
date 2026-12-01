@@ -87,6 +87,10 @@ class HTCPMediaPlayer(MediaPlayerEntity):
             media_player.Attributes.SOURCE: view,
             media_player.Attributes.MEDIA_IMAGE_URL: self._device.get_icon_base64(icon_file),
         }
+        if self._device.volume is not None:
+            attrs[media_player.Attributes.VOLUME] = self._device.volume
+        if self._device.agent_status.muted is not None:
+            attrs[media_player.Attributes.MUTED] = self._device.agent_status.muted
         attrs.update(self._format_view_data(view, data))
         self.update(attrs)
 

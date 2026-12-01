@@ -19,6 +19,7 @@ class HTCPConfig:
     enable_hardware_monitoring: bool = True
     temperature_unit: str = "celsius"
     mac_address: str = ""
+    channel_enter: bool = True
 
     @property
     def wol_enabled(self) -> bool:
