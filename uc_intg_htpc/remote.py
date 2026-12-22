@@ -23,6 +23,9 @@ COMMAND_MAP = {
     "POWER_OFF": "power_shutdown",
 }
 
+DIGIT_COMMANDS = {f"digit_{n}": f"channel:{n}:noenter" for n in range(10)}
+COMMAND_MAP.update(DIGIT_COMMANDS)
+
 
 class HTCPRemote(RemoteEntity):
     """Remote entity for HTPC control with UI pages."""
@@ -37,6 +40,7 @@ class HTCPRemote(RemoteEntity):
             "arrow_up", "arrow_down", "arrow_left", "arrow_right", "enter", "escape",
             "back", "home", "end", "page_up", "page_down", "tab", "space", "delete",
             "backspace",
+            *DIGIT_COMMANDS,
             "play_pause", "play", "pause", "stop", "previous", "next", "fast_forward",
             "rewind", "record", "volume_up", "volume_down", "mute",
             "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12",
@@ -53,6 +57,7 @@ class HTCPRemote(RemoteEntity):
 
         pages = [
             _create_navigation_page(),
+            _create_numbers_page(),
             _create_media_page(),
             _create_windows_shortcuts_page(),
             _create_system_tools_page(),
@@ -120,6 +125,19 @@ def _create_navigation_page() -> UiPage:
         create_ui_text("End", 1, 4, cmd="end"),
         create_ui_text("PgUp", 2, 4, cmd="page_up"),
         create_ui_text("PgDn", 3, 4, cmd="page_down"),
+    ])
+    return page
+
+
+def _create_numbers_page() -> UiPage:
+    page = UiPage(page_id="numbers", name="Numbers")
+    for number in range(1, 10):
+        page.items.append(create_ui_text(str(number), (number - 1) % 3, (number - 1) // 3, cmd=f"digit_{number}"))
+    page.items.extend([
+        create_ui_text("0", 1, 3, cmd="digit_0"),
+        create_ui_icon("uc:delete", 3, 0, cmd="backspace"),
+        create_ui_icon("uc:check-circle", 3, 1, cmd="enter"),
+        create_ui_icon("uc:x-circle", 3, 2, cmd="escape"),
     ])
     return page
 

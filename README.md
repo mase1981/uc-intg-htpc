@@ -64,8 +64,8 @@ Individual sensors available for automations and dashboard display:
 
 ### 🔢 **Number Entities** (Always Available - Remote firmware 2.14.0+)
 - **Volume** - System volume slider (0-100%) that follows changes made on the PC
-- **Channel** - Enter a channel number (0-9999); sent to the HTPC as digit key presses, followed by Enter (configurable)
-- Requires HTPC Agent v3.1.0 or newer (volume readback and channel entry)
+- **Number Entry** - Enter a number (0-9999); sent to the HTPC as digit key presses, followed by Enter (configurable)
+- Requires HTPC Agent v3.1.0 or newer (volume readback and number entry)
 
 ### 🎮 **Remote Control** (Remote Entity - Always Available)
 
@@ -180,7 +180,7 @@ For detailed agent setup and troubleshooting, see: [`agents/README_Agent.md`](ag
   - **Enabled (Requires LibreHardwareMonitor)** - Full system monitoring with real-time sensor data
   - **Disabled (Remote Control Only)** - Lightweight Windows control without monitoring
 - **Temperature Unit** - Celsius or Fahrenheit (only relevant if monitoring enabled)
-- **Press Enter after channel digits** - Whether the Channel number presses Enter after typing the digits
+- **Press Enter after number digits** - Whether the Number Entry presses Enter after typing the digits
 - **MAC Address** - For Wake-on-LAN functionality (optional)
 - Click **Submit**
 
@@ -254,13 +254,13 @@ The media player entity provides system monitoring:
 ### Number Entities (Always Available)
 
 - **Volume** - Slider or +/- buttons; shows the real PC volume
-- **Channel** - Set a channel number, or step up/down from the last channel sent. The HTPC cannot report its current channel, so the Remote shows the last value sent
+- **Number Entry** - Set a number, or step up/down from the last number sent. The HTPC cannot report it back, so the Remote shows the last value sent
 
 ### Remote Control Entity (Always Available)
 
 The remote entity provides comprehensive Windows control:
 
-- **6 Custom UI Pages** - Organized controls for different functions
+- **7 Custom UI Pages** - Organized controls for different functions, including a 0-9 Numbers keypad (`digit_0`-`digit_9` commands for activities and macros)
 - **Windows Shortcuts** - Complete Win+key combinations
 - **Media Playback** - Transport controls for any media app
 - **System Tools** - Quick access to Calculator, Notepad, PowerShell

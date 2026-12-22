@@ -131,12 +131,12 @@ class HTCPVolumeNumber(_HTCPNumber):
 
 
 class HTCPChannelNumber(_HTCPNumber):
-    """Channel entry sent as digit key presses; the HTPC cannot report the channel back."""
+    """Number entry sent as digit key presses; the HTPC cannot report the channel back."""
 
     def __init__(self, config: HTCPConfig, device: HTCPDevice) -> None:
         super().__init__(
             f"number.{config.identifier}.channel",
-            f"{config.name} Channel",
+            f"{config.name} Number Entry",
             device,
             CHANNEL_MIN,
             CHANNEL_MAX,
