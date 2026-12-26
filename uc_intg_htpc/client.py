@@ -130,6 +130,23 @@ class HTCPClient:
             if close_after:
                 await session.close()
 
+    async def get_agent_capabilities(self) -> list[str]:
+        session = self._session
+        close_after = False
+        if not session:
+            session = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=5))
+            close_after = True
+        try:
+            url = f"http://{self._config.host}:{AGENT_PORT}/health"
+            async with session.get(url) as resp:
+                data = await resp.json()
+                return list(data.get("capabilities", []))
+        except Exception:
+            return []
+        finally:
+            if close_after:
+                await session.close()
+
     async def update_agent_status(self) -> bool:
         if not self._session:
             return False

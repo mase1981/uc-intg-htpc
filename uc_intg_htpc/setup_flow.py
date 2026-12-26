@@ -84,10 +84,10 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
                     "label": {"en": "Trackpad web view (needs HTPC Agent 3.2.0+, firmware 2.14.0+)"},
                     "field": {
                         "dropdown": {
-                            "value": "disabled",
+                            "value": "enabled",
                             "items": [
-                                {"id": "disabled", "label": {"en": "Disabled"}},
                                 {"id": "enabled", "label": {"en": "Enabled"}},
+                                {"id": "disabled", "label": {"en": "Disabled"}},
                             ],
                         }
                     },
@@ -117,7 +117,7 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
         temp_unit = input_values.get("temperature_unit", "celsius")
         mac = input_values.get("mac_address", "").strip()
         channel_enter = input_values.get("channel_enter", "enabled") == "enabled"
-        enable_trackpad = input_values.get("enable_trackpad", "disabled") == "enabled"
+        enable_trackpad = input_values.get("enable_trackpad", "enabled") == "enabled"
         trackpad_key = input_values.get("trackpad_key", "").strip()
 
         config = HTCPConfig(
@@ -146,6 +146,8 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
             agent_ok = await client.test_agent()
             if agent_ok:
                 _LOG.info("HTPC Agent is reachable")
+                if enable_trackpad and "trackpad" not in await client.get_agent_capabilities():
+                    _LOG.warning("HTPC Agent is older than 3.2.0, update it to use the trackpad")
             else:
                 _LOG.warning("HTPC Agent not detected (remote commands may not work)")
         finally:

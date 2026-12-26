@@ -20,7 +20,7 @@ class HTCPConfig:
     temperature_unit: str = "celsius"
     mac_address: str = ""
     channel_enter: bool = True
-    enable_trackpad: bool = False
+    enable_trackpad: bool = True
     trackpad_key: str = ""
 
     @property

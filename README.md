@@ -70,7 +70,7 @@ Individual sensors available for automations and dashboard display:
 ### 🖱️ **Trackpad** (Web View - Optional, Remote firmware 2.14.0+)
 - **Mouse over IP** - touch pad on the Remote moves the PC mouse; tap = click, tap and drag = drag, hold = right click, scroll strip, Arrows mode, Esc/Tab/Enter/Space keys
 - Hardware buttons: D-pad = arrow keys/Enter, Back = Esc, Channel = Page Up/Down, Play/Next/Prev = media keys; volume keeps its normal function
-- Off by default: enable "Trackpad web view" in setup. Requires HTPC Agent v3.2.0 or newer
+- On by default for new installs and upgrades (switch it off in setup if you don't want it). Requires Remote firmware 2.14.0+ and HTPC Agent v3.2.0 or newer - update the agent on your PC when you update the integration
 - Optional key: put any secret in `trackpad_key.txt` in the HTPC user folder and enter the same value in setup. Traffic is plain HTTP on your LAN
 
 ### 🎮 **Remote Control** (Remote Entity - Always Available)
@@ -187,7 +187,7 @@ For detailed agent setup and troubleshooting, see: [`agents/README_Agent.md`](ag
   - **Disabled (Remote Control Only)** - Lightweight Windows control without monitoring
 - **Temperature Unit** - Celsius or Fahrenheit (only relevant if monitoring enabled)
 - **Press Enter after number digits** - Whether the Number Entry presses Enter after typing the digits
-- **Trackpad web view** - Adds the Trackpad entity (default Disabled; needs HTPC Agent v3.2.0+ and firmware 2.14.0+)
+- **Trackpad web view** - Adds the Trackpad entity (default Enabled; needs HTPC Agent v3.2.0+ and firmware 2.14.0+)
 - **Trackpad key** - Optional secret; save the same text in `trackpad_key.txt` in your Windows user folder (e.g. `C:\Users\you\trackpad_key.txt`). Leave empty for no key
 - **MAC Address** - For Wake-on-LAN functionality (optional)
 - Click **Submit**
