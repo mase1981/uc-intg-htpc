@@ -15,6 +15,7 @@ from uc_intg_htpc.media_player import HTCPMediaPlayer
 from uc_intg_htpc.number import create_numbers
 from uc_intg_htpc.remote import HTCPRemote
 from uc_intg_htpc.sensor import create_sensors
+from uc_intg_htpc.webview import create_webviews
 
 _LOG = logging.getLogger(__name__)
 
@@ -29,6 +30,7 @@ class HTCPDriver(BaseIntegrationDriver[HTCPDevice, HTCPConfig]):
                 lambda cfg, dev: [HTCPMediaPlayer(cfg, dev)] if cfg.enable_hardware_monitoring else [],
                 HTCPRemote,
                 create_numbers,
+                create_webviews,
                 lambda cfg, dev: create_sensors(cfg, dev) if cfg.enable_hardware_monitoring else [],
             ],
             driver_id="uc-intg-htpc",

@@ -86,6 +86,8 @@ jobs:
                 --hidden-import uc_intg_${INTG_NAME}.media_player \
                 --hidden-import uc_intg_${INTG_NAME}.remote \
                 --hidden-import uc_intg_${INTG_NAME}.sensor \
+                --hidden-import uc_intg_${INTG_NAME}.number \
+                --hidden-import uc_intg_${INTG_NAME}.webview \
                 --paths . \
                 uc_intg_${INTG_NAME}/__init__.py"
 

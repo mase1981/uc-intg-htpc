@@ -106,6 +106,12 @@ Access the web interface at: `http://localhost:8086/status`
 | `/status` | GET | Service status page | Browser access |
 | `/health` | GET | Health check; reports `agent_version`, `capabilities`, system `volume` (0-100) and `muted` (v3.1.0+) | Integration testing, volume number |
 | `/command` | POST | Execute command | Remote control |
+| `/trackpad` | GET | Trackpad page shown by the Remote's Trackpad web view (v3.2.0+) | Remote web view |
+| `/trackpad/input` | POST | Mouse move, click, drag, scroll and key batches from the trackpad page | Trackpad |
+| `/trackpad/release` | POST | Release any held mouse button | Trackpad |
+
+#### Trackpad key (optional)
+Create `trackpad_key.txt` in your Windows user folder (e.g. `C:\Users\you\trackpad_key.txt`) containing any secret text, and enter the same text in the integration setup. Without the file the trackpad endpoints accept any device on your network, like the command endpoint. Held mouse buttons are released automatically after 5 seconds without input.
 
 ### Command Execution
 ```bash

@@ -80,6 +80,24 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
                     },
                 },
                 {
+                    "id": "enable_trackpad",
+                    "label": {"en": "Trackpad web view (needs HTPC Agent 3.2.0+, firmware 2.14.0+)"},
+                    "field": {
+                        "dropdown": {
+                            "value": "disabled",
+                            "items": [
+                                {"id": "disabled", "label": {"en": "Disabled"}},
+                                {"id": "enabled", "label": {"en": "Enabled"}},
+                            ],
+                        }
+                    },
+                },
+                {
+                    "id": "trackpad_key",
+                    "label": {"en": "Trackpad key (optional, same as trackpad_key.txt on the HTPC)"},
+                    "field": {"text": {"value": ""}},
+                },
+                {
                     "id": "mac_address",
                     "label": {"en": "MAC Address (Optional - for Wake-on-LAN)"},
                     "field": {"text": {"value": ""}},
@@ -99,6 +117,8 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
         temp_unit = input_values.get("temperature_unit", "celsius")
         mac = input_values.get("mac_address", "").strip()
         channel_enter = input_values.get("channel_enter", "enabled") == "enabled"
+        enable_trackpad = input_values.get("enable_trackpad", "disabled") == "enabled"
+        trackpad_key = input_values.get("trackpad_key", "").strip()
 
         config = HTCPConfig(
             identifier=f"htpc_{host.replace('.', '_')}",
@@ -108,6 +128,8 @@ class HTCPSetupFlow(BaseSetupFlow[HTCPConfig]):
             temperature_unit=temp_unit,
             mac_address=mac,
             channel_enter=channel_enter,
+            enable_trackpad=enable_trackpad,
+            trackpad_key=trackpad_key,
         )
 
         client = HTCPClient(config)

@@ -88,3 +88,12 @@ test_*.py
 .claude/
 knowledge-base/
 *.knowledge.md
+
+# HTPC Agent sources and build files (local only; only HTPC_Agent.exe and its README are tracked)
+agents/*.py
+agents/version_info.txt
+agents/build/
+agents/dist/
+agents/*.spec
+agents/__pycache__/
+!agents/HTPC_Agent.exe

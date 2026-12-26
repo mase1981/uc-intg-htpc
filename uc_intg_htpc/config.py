@@ -20,6 +20,8 @@ class HTCPConfig:
     temperature_unit: str = "celsius"
     mac_address: str = ""
     channel_enter: bool = True
+    enable_trackpad: bool = False
+    trackpad_key: str = ""
 
     @property
     def wol_enabled(self) -> bool:
